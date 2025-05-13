@@ -1,38 +1,29 @@
 ```mermaid
-%%{ init: {
-      "theme": "base",
-      "themeVariables": {
-        "primaryTextColor":  "#000000",
-        "secondaryTextColor":"#000000",
-        "tertiaryTextColor": "#000000",
-        "primaryColor":      "#ffffff",
-        "secondaryColor":    "#f7f7f7",
-        "lineColor":         "#000000"
-      }
-    } }%%
-
+%%{init: {'theme': 'base'}}%%
 classDiagram
+  classDef default fill:#ffffff,stroke:#000000,color:#000000;
+
   direction LR
 
   %% --- Core identity ---
   class User {
-    +id: UUID
-    +email: String
-    passwordHash: String
-    name: String
-    role: Role
-    locationEnabled: Bool
+    +UUID id
+    +String email
+    String passwordHash
+    String name
+    Role role
+    Bool locationEnabled
   }
 
   class Household {
-    +id: UUID
-    name: String
-    createdAt: Timestamp
+    +UUID id
+    String name
+    Timestamp createdAt
   }
 
   class HouseholdMember {
-    +id: UUID
-    memberRole: MemberRole
+    +UUID id
+    MemberRole memberRole
   }
 
   User "1" --o "0..*" HouseholdMember : has
@@ -40,18 +31,18 @@ classDiagram
 
   %% --- Emergency stock ---
   class ProductType {
-    +id: UUID
-    name: String
+    +UUID id
+    String name
   }
 
   class EmergencyItem {
-    +id: UUID
-    name: String
+    +UUID id
+    String name
   }
 
   class StockEntry {
-    quantity: Int
-    expiryDate: Date
+    Int quantity
+    Date expiryDate
   }
 
   Household "1" --o "0..*" StockEntry
@@ -60,12 +51,12 @@ classDiagram
 
   %% --- Groups ---
   class PreparednessGroup {
-    +id: UUID
-    name: String
+    +UUID id
+    String name
   }
 
   class GroupContribution {
-    quantity: Int
+    Int quantity
   }
 
   Household "1" --o "0..*" PreparednessGroup : owns
@@ -75,50 +66,50 @@ classDiagram
 
   %% --- Map data ---
   class Shelter {
-    +id: UUID
-    name: String
-    location: GeoPoint
+    +UUID id
+    String name
+    GeoPoint location
   }
 
   class MeetingPoint {
-    +id: UUID
-    label: String
-    location: GeoPoint
+    +UUID id
+    String label
+    GeoPoint location
   }
 
   Household "1" --o "0..*" MeetingPoint
 
   class CrisisEvent {
-    +id: UUID
-    title: String
-    level: CrisisLevel
-    startTime: Timestamp
-    affectedArea: GeoArea
+    +UUID id
+    String title
+    CrisisLevel level
+    Timestamp startTime
+    GeoArea affectedArea
   }
 
   %% --- Content ---
   class NewsArticle {
-    +id: UUID
-    title: String
-    publishDate: Timestamp
+    +UUID id
+    String title
+    Timestamp publishDate
   }
 
   class Scenario {
-    +id: UUID
-    topic: String
+    +UUID id
+    String topic
   }
 
   class Reflection {
-    +id: UUID
-    body: Text
-    createdAt: Timestamp
+    +UUID id
+    Text body
+    Timestamp createdAt
   }
 
   class GamificationActivity {
-    +id: UUID
-    name: String
-    topic: String
-    maxScore: Int
+    +UUID id
+    String name
+    String topic
+    Int maxScore
   }
 
   User "1" --o "0..*" Reflection
