@@ -1,126 +1,112 @@
 ```mermaid
 classDiagram
-    direction LR
+  direction LR
 
-    %% ===== Core identity =====
-    class User {
-        +UUID id
-        +String email
-        +String passwordHash
-        +String name
-        +Enum role
-        +Bool locationSharingEnabled
-    }
+  %% --- Core identity ---
+  class User {
+    +id: UUID
+    +email: String
+    passwordHash: String
+    name: String
+    role: Role
+    locationEnabled: Bool
+  }
 
-    class Household {
-        +UUID id
-        +String name
-        +Timestamp createdAt
-    }
+  class Household {
+    +id: UUID
+    name: String
+    createdAt: Timestamp
+  }
 
-    class HouseholdMember {
-        +UUID id
-        +UUID userId
-        +UUID householdId
-        +Enum memberRole  "OWNER | MEMBER"
-    }
+  class HouseholdMember {
+    +id: UUID
+    memberRole: MemberRole
+  }
 
-    User "1" --o "0..*" HouseholdMember
-    Household "1" --o "0..*" HouseholdMember
+  User "1" --o "0..*" HouseholdMember : has
+  Household "1" --o "0..*" HouseholdMember : includes
 
-    %% ===== Emergency stock =====
-    class ProductType {
-        +UUID id
-        +String name
-    }
+  %% --- Emergency stock ---
+  class ProductType {
+    +id: UUID
+    name: String
+  }
 
-    class EmergencyItem {
-        +UUID id
-        +String name
-        +UUID productTypeId
-    }
+  class EmergencyItem {
+    +id: UUID
+    name: String
+  }
 
-    class StockEntry {
-        +UUID householdId
-        +UUID emergencyItemId
-        +Int quantity
-        +Date expiryDate
-    }
+  class StockEntry {
+    quantity: Int
+    expiryDate: Date
+  }
 
-    Household "1" --o "0..*" StockEntry
-    EmergencyItem "1" --o "0..*" StockEntry
-    ProductType "1" --o "0..*" EmergencyItem
+  Household "1" --o "0..*" StockEntry
+  EmergencyItem "1" --o "0..*" StockEntry
+  ProductType "1" --o "0..*" EmergencyItem
 
-    %% ===== Preparedness groups =====
-    class PreparednessGroup {
-        +UUID id
-        +String name
-        +UUID ownerHouseholdId
-    }
+  %% --- Groups ---
+  class PreparednessGroup {
+    +id: UUID
+    name: String
+  }
 
-    class GroupContribution {
-        +UUID groupId
-        +UUID householdId
-        +UUID emergencyItemId
-        +Int quantity
-    }
+  class GroupContribution {
+    quantity: Int
+  }
 
-    Household "1" --o "0..*" PreparednessGroup : owns
-    PreparednessGroup "1" --o "0..*" GroupContribution
-    Household "1" --o "0..*" GroupContribution
-    EmergencyItem "1" --o "0..*" GroupContribution
+  Household "1" --o "0..*" PreparednessGroup : owns
+  PreparednessGroup "1" --o "0..*" GroupContribution
+  Household "1" --o "0..*" GroupContribution
+  EmergencyItem "1" --o "0..*" GroupContribution
 
-    %% ===== Location data =====
-    class Shelter {
-        +UUID id
-        +String name
-        +GeoPoint location
-    }
+  %% --- Map data ---
+  class Shelter {
+    +id: UUID
+    name: String
+    location: GeoPoint
+  }
 
-    class MeetingPoint {
-        +UUID id
-        +UUID householdId
-        +GeoPoint location
-        +String label
-    }
+  class MeetingPoint {
+    +id: UUID
+    label: String
+    location: GeoPoint
+  }
 
-    Household "1" --o "0..*" MeetingPoint
+  Household "1" --o "0..*" MeetingPoint
 
-    class CrisisEvent {
-        +UUID id
-        +String title
-        +String description
-        +Enum level "GREEN | YELLOW | RED"
-        +Timestamp startTime
-        +GeoArea affectedArea
-    }
+  class CrisisEvent {
+    +id: UUID
+    title: String
+    level: CrisisLevel
+    startTime: Timestamp
+    affectedArea: GeoArea
+  }
 
-    %% ===== Content & interaction =====
-    class NewsArticle {
-        +UUID id
-        +String title
-        +Text content
-        +Timestamp publishDate
-    }
+  %% --- Content ---
+  class NewsArticle {
+    +id: UUID
+    title: String
+    publishDate: Timestamp
+  }
 
-    class Scenario {
-        +UUID id
-        +String topic
-        +Text content
-    }
+  class Scenario {
+    +id: UUID
+    topic: String
+  }
 
-    class Reflection {
-        +UUID id
-        +UUID userId
-        +Text body
-        +Timestamp createdAt
-    }
+  class Reflection {
+    +id: UUID
+    body: Text
+    createdAt: Timestamp
+  }
 
-    class GamificationActivity {
-        +UUID id
-        +String name
-        +String topic
-        +Int maxScore
-    }
+  class GamificationActivity {
+    +id: UUID
+    name: String
+    topic: String
+    maxScore: Int
+  }
 
-    User "1" --o "0..*" Reflection
+  User "1" --o "0..*" Reflection
