@@ -1,8 +1,8 @@
-## Overview
+# Overview
 
 KriseFikser is built as a modern Vue 3 application using the Composition API with TypeScript. The architecture follows a clear separation of concerns with distinct layers for UI components, business logic, and data access.
 
-# Core Architectural Elements
+## Core Architectural Elements
 
 ## Presentation Layer
 
