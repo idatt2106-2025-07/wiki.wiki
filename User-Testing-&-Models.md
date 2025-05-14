@@ -1,10 +1,10 @@
 ```mermaid
 %%{init: {'theme':'base'}}%%
-flowchart TD
+flowchart TB
   classDef default fill:#ffffff,stroke:#000000,color:#000000;
 
-  %% ────────── 1. Quick Shelter Lookup ──────────
-  subgraph UnregFlow ["🌐 1 · Quick Shelter Lookup"]
+  %% ───────── 1. Quick Shelter Lookup ─────────
+  subgraph Flow1["🌐 Quick Shelter Lookup"]
     direction LR
     U_Home[Home Page] --> U_Map[Open Map]
     U_Map --> U_GPS{Location\nenabled?}
@@ -14,10 +14,10 @@ flowchart TD
     U_Search --> U_Show
     U_Show --> U_Tap[Tap nearest]
     U_Tap --> U_Route[Directions\nmodal]
-  end
+  ```end
 
-  %% ────────── 2. Register & Household ──────────
-  subgraph RegFlow ["📝 2 · Register → Household"]
+  %% ───────── 2. Register & Household ─────────
+  subgraph Flow2["📝 Register → Household"]
     direction LR
     R_Start[Click Register] --> R_Form[Fill form]
     R_Form --> R_Captcha[ReCAPTCHA]
@@ -26,12 +26,12 @@ flowchart TD
     R_Email --> R_Choice{Create\nor Join?}
     R_Choice -- Create --> R_New[Name\nhousehold]
     R_Choice -- Join   --> R_Code[Enter\ninvite code]
-    R_New --> R_Done1((Done))
-    R_Code --> R_Done1
-  end
+    R_New --> R_Done((Done))
+    R_Code --> R_Done
+  ```end
 
-  %% ────────── 3. Manage Emergency Stock ──────────
-  subgraph StockFlow ["📦 3 · Manage Household Stock"]
+  %% ───────── 3. Manage Emergency Stock ─────────
+  subgraph Flow3["📦 Manage Household Stock"]
     direction LR
     S_Dash[Dashboard] --> S_Type[Pick\nproduct type]
     S_Type --> S_List[List\nitems]
