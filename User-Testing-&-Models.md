@@ -1,44 +1,44 @@
 ```mermaid
-%%{init: {'theme':'base'}}%%
+%%{init: {"theme":"base"}}%%
 flowchart TB
   classDef default fill:#ffffff,stroke:#000000,color:#000000;
 
-  %% ───────── 1. Quick Shelter Lookup ─────────
-  subgraph Flow1["🌐 Quick Shelter Lookup"]
+  %% 1. Quick Shelter Lookup
+  subgraph FLOW1["Quick Shelter Lookup"]
     direction LR
-    U_Home[Home Page] --> U_Map[Open Map]
-    U_Map --> U_GPS{Location\nenabled?}
-    U_GPS -- Yes --> U_Center[Center on\nuser]
-    U_GPS -- No  --> U_Search[Search\naddress]
-    U_Center --> U_Show[Show\nShelters]
-    U_Search --> U_Show
-    U_Show --> U_Tap[Tap nearest]
-    U_Tap --> U_Route[Directions\nmodal]
+    home([Home Page]) --> map[Open Map]
+    map --> gps{Location\nenabled?}
+    gps -- Yes --> center[Center on\nuser]
+    gps -- No  --> search[Search\naddress]
+    center --> show[Show\nshelters]
+    search --> show
+    show --> tap[Tap nearest]
+    tap --> route[Directions\nmodal]
   end
 
-  %% ───────── 2. Register & Household ─────────
-  subgraph Flow2["📝 Register → Household"]
+  %% 2. Register → Household
+  subgraph FLOW2["Register → Household"]
     direction LR
-    R_Start[Click Register] --> R_Form[Fill form]
-    R_Form --> R_Captcha[ReCAPTCHA]
-    R_Captcha --> R_TOS[Accept\nprivacy]
-    R_TOS --> R_Email[Confirm\ne‑mail]
-    R_Email --> R_Choice{Create\nor Join?}
-    R_Choice -- Create --> R_New[Name\nhousehold]
-    R_Choice -- Join   --> R_Code[Enter\ninvite code]
-    R_New --> R_Done((Done))
-    R_Code --> R_Done
+    rStart([Click Register]) --> rForm[Fill form]
+    rForm --> rCaptcha[ReCAPTCHA]
+    rCaptcha --> rTos[Accept\nprivacy]
+    rTos --> rEmail[Confirm\ne‑mail]
+    rEmail --> rChoice{Create\nor Join?}
+    rChoice -- Create --> rNew[Name\nhousehold]
+    rChoice -- Join   --> rCode[Enter\ninvite code]
+    rNew --> rDone((Done))
+    rCode --> rDone
   end
 
-  %% ───────── 3. Manage Emergency Stock ─────────
-  subgraph Flow3["📦 Manage Household Stock"]
+  %% 3. Manage Household Stock
+  subgraph FLOW3["Manage Household Stock"]
     direction LR
-    S_Dash[Dashboard] --> S_Type[Pick\nproduct type]
-    S_Type --> S_List[List\nitems]
-    S_List --> S_Add[Add\nitem]
-    S_Add --> S_Dlg[Enter name\nqty & expiry]
-    S_Dlg --> S_Save[Save]
-    S_Save --> S_Update[Update stock\n& prep‑level]
-    S_List --> S_Edit[Edit/Delete\nitem]
-    S_Edit --> S_Update
+    dash([Dashboard]) --> type[Pick\nproduct type]
+    type --> list[List\nitems]
+    list --> add[Add\nitem]
+    add --> dlg[Enter name\nqty & expiry]
+    dlg --> save[Save]
+    save --> update[Update stock\n& prep level]
+    list --> edit[Edit/Delete\nitem]
+    edit --> update
   end
