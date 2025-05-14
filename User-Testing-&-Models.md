@@ -14,7 +14,7 @@ flowchart TB
     U_Search --> U_Show
     U_Show --> U_Tap[Tap nearest]
     U_Tap --> U_Route[Directions\nmodal]
-  ```end
+  end
 
   %% ───────── 2. Register & Household ─────────
   subgraph Flow2["📝 Register → Household"]
@@ -28,7 +28,7 @@ flowchart TB
     R_Choice -- Join   --> R_Code[Enter\ninvite code]
     R_New --> R_Done((Done))
     R_Code --> R_Done
-  ```end
+  end
 
   %% ───────── 3. Manage Emergency Stock ─────────
   subgraph Flow3["📦 Manage Household Stock"]
