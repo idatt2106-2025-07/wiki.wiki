@@ -4,7 +4,6 @@
 * [User Stories Overview](User-Stories-Overview)
   * [Find Shelters](Find-Shelters)  
   * [View Crisis Area](View-Crisis-Area)  
-  * <!-- add or remove story links as needed -->
 * [Domain Model](Domain-Model)
 
 ## User Testing / Models 🧪
