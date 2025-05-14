@@ -1,8 +1,8 @@
 # Overview
 
-KriseFikser is built as a modern Vue 3 application using the Composition API with TypeScript. The architecture follows a clear separation of concerns with distinct layers for UI components, business logic, and data access.
+KriseFikser frontend is built as a modern Vue 3 application using the Composition API with TypeScript. The architecture follows a clear separation of concerns with distinct layers for UI components, business logic, and data access. The backend is built using spring boot with RESTful API and Java database connection.
 
-## Core Architectural Elements
+## Core Architectural Elements (frontend)
 
 ## Presentation Layer
 
@@ -140,7 +140,6 @@ Services encapsulate all backend communication:
 - **Type Safety** – Leverage TypeScript for better tooling and fewer runtime errors  
 - **Testability** – Design components and functions to be easily testable  
 
-
 ## Architecture Diagram
 
 ```mermaid
@@ -172,3 +171,56 @@ graph TD
         Services -->|calls| GeoServices[GeoNorge Service]
         Backend <-->|connects to| ExternalSystems[External Systems]
     end
+
+```
+
+## Core Architectural Elements (backend)
+
+## Security layer
+
+The application’s backend security is implemented using Spring Security with JWT (JSON Web Tokens) for stateless authentication and role-based authorization.
+
+### JWT Filter (`/security/`)
+
+The JWT security filter intercepts incoming request, validates the token from cookie and sets the authentication context for the specific request lifecycle. If no token is provided, no authentication context is set.
+
+### Security configuration (`/config/`)
+
+Specifies which endpoints require what authentication and what endpoints that doesn't require authentication at all. Authorization is handled through roles which is stored in JWT and set in authentication context. Unspecified endpoints do by default require JWT authentication, but not role authorization.
+
+## Controller layer
+
+The controller layer acts as the entry point for all HTTP requests to the backend. It is responsible for handling incoming requests from the frontend, validating input, invoking service logic, and returning appropriate HTTP responses. Each controller should only handle endpoints for it's responsibility area.
+
+### Endpoints (`/controller/`)
+
+Each endpoint should use an appropriate HTML verb, for example *GET* if the service logic only should retrieve an existing entity from the database. Each controllers endpoints shoudld be strucutred like this /api/{controller identifier}/\*\*, where "\*\*" with HTML verb should describe the endpoint functionality. All endpoints should return an appropriate response with the correct HTTP status code according to how the request were handled. The response should also include a payload with a message or a DTO.
+
+### Data Transfer Objects (`/dto/`)
+
+Communication between the client and backend is done through DTO classes to encapsulate request and response data. Request are located in `request/` and responses in `response/`. Fields in requests should be validated as needed using the Jakarta library, invalid requests should be returned with a fitting error message.
+
+## Service layer
+
+The service layer is responsible for the backend business logic. It handles the logic necessary for performing tasks for the controllers and interactes with the data layer through the repository layer.
+
+### Services (`/service/`)
+
+A service class should generally be responsible for a single controller and repository, but can depend on other sevice classes when needed. This generally happens when the service needs to perform tasks outside of it's are of responsibility.
+
+### Mapper(`/mapper/`)
+
+The service class uses mapstruct mappers to map between DTOs and entity models.
+
+## Repository layer
+
+The repository layer handles direct communication with the database using JDBC. It is responsible for executing SQL queries and mapping result sets to entity models.
+
+### Repositories (`/repository/`)
+
+A repository is responsible for interacting with a single table or entity in the database. SQL queries are manually written and parameterized with JdbcTemplate.
+
+### Entity models (`/model/`)
+
+An entity model represents a table in the database. It's used to add, update and retrieve entities from the database.
+
