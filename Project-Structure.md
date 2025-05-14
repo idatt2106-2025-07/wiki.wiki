@@ -58,7 +58,7 @@ The project uses multiple configuration files for various tools:
 ## Key Conventions
 
 ### Component Organization
-Components are organized by feature rather than type, allowing developers to work on isolated parts of the application:
+Components are organized by feature rather than type.
 - `/components/admin` - Admin management interfaces
 - `/components/auth` - Authentication-related components
 - `/components/common` - Shared UI components
