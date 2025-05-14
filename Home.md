@@ -47,8 +47,6 @@ Welcome to the documentation hub for Krisefikser.
 ## 🆘 Need Help?
 
 * Open an issue in the main repository and tag it **`documentation`**.  
-* Or ping `@doc‑maintainers` on Slack.
-
 ---
 
 _Last updated: <!-- keep this line; CI bot overwrites date -->_
