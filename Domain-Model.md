@@ -93,23 +93,3 @@ classDiagram
     String title
     Timestamp publishDate
   }
-
-  class Scenario {
-    +UUID id
-    String topic
-  }
-
-  class Reflection {
-    +UUID id
-    Text body
-    Timestamp createdAt
-  }
-
-  class GamificationActivity {
-    +UUID id
-    String name
-    String topic
-    Int maxScore
-  }
-
-  User "1" --o "0..*" Reflection
