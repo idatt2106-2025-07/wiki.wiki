@@ -1,41 +1,35 @@
-%%{init: {'theme':'base'}}%%
-flowchart LR
-  classDef box fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px;
+## Overview
 
-  %% ─────────────── Browser ───────────────
-  subgraph BROWSER["Client (Vue 3 SPA in Browser)"]
-    direction TB
-    Router["Vue‑Router\n<router‑view/>"]:::box
-    Views["Route Views\n(Dashboard · Map · Stock)"]:::box
-    Components["Shared & Leaf Components"]:::box
-    Composables["Vue Composables\n(useAuth · useMap · useLocationSharing)"]:::box
-    Pinia["Pinia Stores\n(auth · user · stock · group)"]:::box
-    ApiSvc["API Services\n(Axios wrappers)"]:::box
+KriseFikser is built as a modern Vue 3 application using the Composition API with TypeScript. The architecture follows a clear separation of concerns with distinct layers for UI components, business logic, and data access.
 
-    Router --> Views
-    Views --> Components
-    Components --> Composables
-    Composables --> Pinia
-    Composables --> ApiSvc
-    Pinia --> Components
-  end
+## Architecture Diagram
 
-  %% ─────────────── Backend ───────────────
-  subgraph BACKEND["Spring Boot Backend"]
-    direction TB
-    Controllers["REST Controllers"]:::box
-    ServiceLayer["Service Layer"]:::box
-    DB[(PostgreSQL)]:::box
-    Notifications["E‑mail / Push\nNotifier"]:::box
-
-    Controllers --> ServiceLayer
-    ServiceLayer --> DB
-    ServiceLayer --> Notifications
-  end
-
-  %% ─────────────── External API ───────────────
-  GeoNorge["GeoNorge\nGeocoder API"]:::box
-
-  %% ─────────────── Edges ───────────────
-  ApiSvc -- "JSON REST" --> Controllers
-  ApiSvc -- "GeoJSON" --> GeoNorge
+```mermaid
+graph TD
+    User(User) -->|interacts with| UI[Vue Components]
+    
+    subgraph "Presentation Layer"
+        UI -->|uses| Composables[Composables]
+        UI -->|navigates via| Router[Vue Router]
+        UI -->|rendered by| Views[Views]
+    end
+    
+    subgraph "State Management"
+        UI -->|dispatches actions to| Stores[Pinia Stores]
+        Composables -->|may read/write to| Stores
+    end
+    
+    subgraph "Business Logic Layer"
+        Composables -->|call| Services[API Services]
+        Stores -->|call| Services
+    end
+    
+    subgraph "Data Access Layer"
+        Services -->|HTTP requests via| Axios[Axios]
+        Axios -->|communicates with| Backend[Backend API]
+    end
+    
+    subgraph "External Integrations"
+        Services -->|calls| GeoServices[GeoNorge Service]
+        Backend <-->|connects to| ExternalSystems[External Systems]
+    end
