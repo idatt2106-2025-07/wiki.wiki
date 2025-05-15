@@ -25,7 +25,7 @@ Welcome to the documentation hub for Krisefikser.
 |---------|-------------|
 | [[Architecture]] | High‑level system diagram and technology stack |
 | [[Project Structure]] | Folder layout and code conventions |
-| [[Class Diagram]] | Front‑end class / component diagram (Mermaid) |
+| [[Class Diagram]] | Front‑end class / component diagram |
 | [[Server Services]] | Overview of backend APIs the front‑end consumes |
 | [[Database Model]] | Tables, relations, and migration strategy |
 | [[Source‑Code Documentation]] | How the source-code is documented |
@@ -39,8 +39,7 @@ Welcome to the documentation hub for Krisefikser.
 
 1. **Create or edit pages** via the Wiki UI or by pushing to the `wiki` git repo.  
 2. Keep page titles in English for consistency; Norwegian headings inside are fine.  
-3. Use Mermaid or PlantUML for all diagrams (GitHub renders both).  
-4. Follow the folder‑style naming convention (`System/Installation` etc.) so links stay predictable.
+3. Follow the folder‑style naming convention (`System/Installation` etc.) so links stay predictable.
 
 ---
 
