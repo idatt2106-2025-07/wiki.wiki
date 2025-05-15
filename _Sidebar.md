@@ -11,7 +11,7 @@
 * [Architecture](Architecture)
 * [Project Structure](Project-Structure)
 * [Component Diagram](Component-Diagram)
-* [Source‑Code Highlights](Source-Code-Highlights)
+* [Source‑Code Documentation](Source-Code-Documentation)
 * [Installation](Installation)
 * [CI & Testing](CI-&-Testing)
 * [Security](Security)
