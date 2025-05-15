@@ -1,0 +1,57 @@
+# Continuous Integration and Testing
+## 🛠️ Continuous Integration Setup (backend)
+
+The backend project uses GitHub Actions for continuous integration (CI), with two main workflows:
+
+- Pull Request Workflow
+  Triggered when a pull request to development is created. It performs the following steps:
+
+  - Builds the project using mvn clean verify
+
+  - Runs unit and integration tests
+
+  - Checks code style using Checkstyle
+
+  - Runs the OWASP Dependency Check plugin for vulnerabilities
+
+- Development Branch Workflow
+  Triggered on push to the development branch. It includes:
+
+  - Generating Javadoc
+
+  - Running JaCoCo for code coverage reports
+
+  - Generating OWASP Dependency Check report
+
+  - Deploying all generated reports to GitHub Pages
+
+These workflows help ensure code quality, security, and maintainability throughout the development process.
+
+## Testing Strategy (backend)
+
+Testing has been implemented for key backend layers:
+
+- **Controller Tests** (Integration Tests)
+  These are full integration tests using @SpringBootTest.
+  They verify that REST endpoints behave as expected, returning correct status codes and validating input/output.
+  Real HTTP requests are simulated via Spring's testing tools.
+
+- **Service Tests** (Unit Tests)
+  Pure unit tests targeting business logic.
+  Dependencies like repositories and mappers are mocked to isolate the service logic.
+
+- **Repository Tests** (Integration Tests)
+  Use Spring’s @SpringBootTest with a test database.
+  These tests validate that custom queries and persistence methods work correctly with the database layer.
+
+## Test Coverage
+
+The current test coverage for backend is at 75%, a more detailed report can be found at: https://idatt2106-2025-07.github.io/krisefikser-backend/jacoco/
+
+## Running Tests
+
+To run the tests, run the following commands in a terminal inside project folder
+
+```bash
+mvn clean test
+```
