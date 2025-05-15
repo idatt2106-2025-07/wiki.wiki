@@ -75,46 +75,46 @@ The backend is structured as a standard Maven-based Spring boot application.
 
 ## Libraries and framworks
 
-## 🧰 Libraries and Frameworks
+## Libraries and Frameworks
 
 The backend uses a range of frameworks and libraries to support functionality, testing, and maintainability:
 
-### 🔧 Core Frameworks
+### Core Frameworks
 - **Spring Boot Web** – RESTful web services and API handling
 - **Spring Boot Security** – Authentication and authorization
 - **Spring Boot Data JPA** – Database access with Hibernate
 - **Spring Boot Mail** – Email integration
 - **Spring Boot Validation** – Java Bean validation support
 
-### 🗃️ Database and Persistence
+### Database and Persistence
 - **MySQL Connector** – MySQL database driver
 - **H2 Database** – In-memory test database for integration testing
 - **Flyway** – Database schema version control and migrations
 - **JDBC Template** – Manual SQL execution with parameter safety
 
-### 🔐 Security and Auth
+### Security and Auth
 - **Java JWT (Auth0)** – JSON Web Token (JWT) creation and validation
 - **Spring Security Test** – Testing support for Spring Security
 
-### 📦 Environment Management
+### Environment Management
 - **spring-dotenv** – Loads `.env` environment variables into Spring context
 
-### 🔍 API Documentation
+### API Documentation
 - **Springdoc OpenAPI UI** – Auto-generates Swagger UI for API exploration
 
-### 🧪 Testing
+### Testing
 - **JUnit Jupiter (Junit 5)** – Unit testing framework
 - **Mockito Core** – Mocking framework for service-layer tests
 - **Spring Boot Starter Test** – Includes test utilities and assertions
 - **Spring Security Test** – Enables security testing
 - **H2** – In-memory database for repository integration tests
 
-### 💡 Utilities
+### Utilities
 - **Lombok** – Reduces boilerplate (getters/setters, constructors, etc.)
 - **MapStruct** – Automatic mapping between DTOs and entities
 - **Guava** – Additional utility functions for collections, caching, etc.
 
-### 🚀 Development Tools
+### Development Tools
 - **Spring Boot Devtools** – Hot reloading and developer support
 
 ### Plugins
