@@ -25,7 +25,7 @@ Welcome to the documentation hub for Krisefikser.
 |---------|-------------|
 | [[Architecture]] | High‑level system diagram and technology stack |
 | [[Project Structure]] | Folder layout and code conventions |
-| [[Class Diagram]] | Front‑end class / component diagram |
+| [[Class Diagram]] | Back‑end class diagram |
 | [[Server Services]] | Overview of backend APIs the front‑end consumes |
 | [[Database Model]] | Tables, relations, and migration strategy |
 | [[Source‑Code Documentation]] | How the source-code is documented |
