@@ -1,4 +1,4 @@
-### 🔒 Security
+### 🔒 Security Backend
 
 The backend implements several mechanisms to ensure secure handling of data and authentication:
 
@@ -17,3 +17,16 @@ The backend implements several mechanisms to ensure secure handling of data and 
 - **Logging**: All attempts to access endpoints, as well as the response gets logged in console. Allowing for monitoring of potential suspicious or malicious request.
 
 These combined measures contribute to a secure backend architecture that follows modern security best practices.
+
+### 🔒 Security Frontend
+
+- **Secure storage of JWT Tokens:**
+JWT tokens are in ```HttpOnly``` cookies, never in ``local/session - storage```, in order to prevent token theft.
+
+- **Input validation:** All user inputs are validated on the client side before being sent in a request to the backend.
+
+- **Role-Based UI Control** UI elements such as admin menus, buttons, or actions are conditionally rendered based on the user's role (decoded from JWT). This prevents exposure of sensitive functionality to unauthorized users.
+
+- **Environment-Based API Configuration** All API base URLs and secrets (third-party API keys for maps or analytics) are loaded from .env files and never hard-coded, ensuring secrets are not exposed in version control.
+
+
