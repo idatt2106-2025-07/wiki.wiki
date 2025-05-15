@@ -2,8 +2,6 @@
 
 ## Requirements&nbsp;📑
 * [User Stories Overview](User-Stories-Overview)
-  * [Find Shelters](Find-Shelters)  
-  * [View Crisis Area](View-Crisis-Area)  
 * [Domain Model](Domain-Model)
 
 ## User Testing / Models 🧪
