@@ -6,8 +6,6 @@ This section describes how to install and run the backend solution. You can eith
 
 - **Git** – for cloning the repository  
 - **Docker** – for containerized setup  
-- **Java 21** – required to build and run the backend  
-- **Maven** – for dependency management and building  
 - **.env file** – must be created manually (see below)
 
 ---
@@ -25,7 +23,7 @@ To properly run the application you must create a .env file following the struct
 
 ### 🐳 For use with Docker (recommended)
 
-Make sure docker is running and open a terminal inside project folder (where you left off after cloning step). Using docker envorimental parameters must be placed in the docker-compose.yml file located in root project folder.
+Make sure docker is running and open a terminal inside project folder (where you left off after cloning step).
 
 ```bash
 docker compose up --build
@@ -35,5 +33,3 @@ To stop the application press ctrl+C
 ```bash
 docker compose down
 ```
-
-### ☕ Running with java and maven
