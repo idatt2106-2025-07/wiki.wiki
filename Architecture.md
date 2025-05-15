@@ -142,37 +142,7 @@ Services encapsulate all backend communication:
 
 ## Architecture Diagram
 
-```mermaid
-graph TD
-    User(User) -->|interacts with| UI[Vue Components]
-    
-    subgraph "Presentation Layer"
-        UI -->|uses| Composables[Composables]
-        UI -->|navigates via| Router[Vue Router]
-        UI -->|rendered by| Views[Views]
-    end
-    
-    subgraph "State Management"
-        UI -->|dispatches actions to| Stores[Pinia Stores]
-        Composables -->|may read/write to| Stores
-    end
-    
-    subgraph "Business Logic Layer"
-        Composables -->|call| Services[API Services]
-        Stores -->|call| Services
-    end
-    
-    subgraph "Data Access Layer"
-        Services -->|HTTP requests via| Axios[Axios]
-        Axios -->|communicates with| Backend[Backend API]
-    end
-    
-    subgraph "External Integrations"
-        Services -->|calls| GeoServices[GeoNorge Service]
-        Backend <-->|connects to| ExternalSystems[External Systems]
-    end
-
-```
+<img width="407" alt="image" src="https://github.com/user-attachments/assets/2dc0eeae-ee91-4091-bdae-2400dd9a7a65" />
 
 ## Core Architectural Elements (backend)
 
