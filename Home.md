@@ -2,7 +2,7 @@ Welcome to the documentation hub for Krisefikser.
 
 ---
 
-## 📑 Krav (Requirements)
+## Requirements
 
 | Section | Description |
 |---------|-------------|
@@ -11,7 +11,7 @@ Welcome to the documentation hub for Krisefikser.
 
 ---
 
-## 🧪 Brukertester / Modeller (User Testing & Models)
+## User Testing & Models
 
 | Section | Description |
 |---------|-------------|
@@ -19,7 +19,7 @@ Welcome to the documentation hub for Krisefikser.
 
 ---
 
-## 🖥️ System
+## System
 
 | Section | Description |
 |---------|-------------|
@@ -32,14 +32,6 @@ Welcome to the documentation hub for Krisefikser.
 | [[Installation]] | How to clone, configure, and run locally |
 | [[CI & Testing]] | GitHub Actions workflows, unit / e2e tests |
 | [[Security]] | Auth, data protection, rate limiting, OWASP checklist |
-
----
-
-## ℹ️ Contributing
-
-1. **Create or edit pages** via the Wiki UI or by pushing to the `wiki` git repo.  
-2. Keep page titles in English for consistency; Norwegian headings inside are fine.  
-3. Follow the folder‑style naming convention (`System/Installation` etc.) so links stay predictable.
 
 ---
 
