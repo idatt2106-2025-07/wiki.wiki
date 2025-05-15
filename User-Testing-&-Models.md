@@ -1,3 +1,5 @@
+![ManageHouseholdStock drawio](https://github.com/user-attachments/assets/a91f86ef-efd1-4aa8-a577-0d81c20db796)
+
 ```mermaid
 %%{init: {"theme":"base"}}%%
 flowchart TB
