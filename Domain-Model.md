@@ -2,4 +2,4 @@
 
 The model shows how different objects works together in the application. The model clarifies what relations are between objects and how they interacts.
 
-![image](https://github.com/user-attachments/assets/1f692258-759c-479d-8eb4-e18799d009a6)
+![image](https://github.com/user-attachments/assets/c0e29ba1-d3a8-412e-9235-551ad953b087)
