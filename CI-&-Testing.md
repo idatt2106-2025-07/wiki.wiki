@@ -55,3 +55,23 @@ To run the tests, run the following commands in a terminal inside project folder
 ```bash
 mvn clean test
 ```
+
+## Continuous Ingtegration Setup (frontend)
+The frontend uses github actions for continuous integrations with two workflows:
+
+### Pull Request Workflow
+ Triggered when a pull request to the ``` development ``` branch is opened, it does the following:
+  - Installs dependencies using npm ci
+  - Performs lint checks with ESLint
+  - Runs type checks using Vue's TypeScript tooling ``` vue-tsc ```
+  - Runs Prettier checks
+  - Builds the project with Vite to ensure it compiles without errors
+
+### Development Branch Workflow
+Triggered on push to the ``` development ``` branch, it does the following:
+- Runs end-to-end (E2E) tests using cypress in headless mode
+- Generates static analysis reports (code coverage, lint results)
+
+These workflows help detect errors early, and enforces consistent code style and ensures the application is always in a working state when it is pushed to ```development```.
+
+## Testing Strategy (frontend)
