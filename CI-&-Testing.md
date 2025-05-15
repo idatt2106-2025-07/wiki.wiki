@@ -75,3 +75,11 @@ Triggered on push to the ``` development ``` branch, it does the following:
 These workflows help detect errors early, and enforces consistent code style and ensures the application is always in a working state when it is pushed to ```development```.
 
 ## Testing Strategy (frontend)
+The frontend testing covers multiple levels of the application:
+ - ### Unit & Component Tests.
+       - Implemented using Vitest. These tests focus on Vue components and utility functions, checking logic, rendering, props, events and state behaviour.
+ - ### End-to-End (E2E) tests.
+       - Conducted using Cypress. These simulate real user interactions in a browser environment to verify entire user flows.
+
+## Test Coverage
+Frontend test coverage 
