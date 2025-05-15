@@ -13,6 +13,7 @@ The backend implements several mechanisms to ensure secure handling of data and 
 - **OWASP Dependency Check**: The codebase uses the OWASP Dependency-Check plugin, ensuring no dependencies have known vulnerabilities above CVSS score 7. A security report is generated and published to GitHub Pages.
 - **Environment Configuration**: Sensitive information (e.g., API keys) is stored in a `.env` file and not hard-coded into the codebase.
 - **Two factor authentication**: Admins must log in with two factor autentication.
+- **Password requirements**: Password require at least 8 characters, one uppercase, one lowercase, one number and one special character
 - **Logging**: All attempts to access endpoints, as well as the response gets logged in console. Allowing for monitoring of potential suspicious or malicious request.
 
 These combined measures contribute to a secure backend architecture that follows modern security best practices.
