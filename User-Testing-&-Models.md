@@ -24,3 +24,14 @@ These insights directly influenced improvements in the UI and helped refine the 
 
 ![ShelterLookupDiagram drawio](https://github.com/user-attachments/assets/bf54ba25-a7ae-42f0-80fb-8198333e8a6d)
 
+## User Tests with PO
+| **User Story**     | **PO Feedback**                                                                                                                                                     | **Status**                                                                                                            |
+|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| Registrering       | + Krav til passordstyrke  
+- Grå registreringsknapp når fylt ut                                                                                           | Gjorde registreringsknappen blå når skjemaet var utfylt                                                               |
+| Kartikoner         | + Stilig filtrering, forskjellige farger, god løsning  
+- Vil ha flere ringer for hendelser                                                                           | Hendelsene fikk 3 ringer med forskjellig farge for alvorlighetsgrad                                                  |
+| Husholdning        | + Ser bra ut  
+- Vanskelig å navigere til                                                                                                        | Husholdning ble flyttet til profilsiden                                                                               |
+| Beredskapslager    | + Sortering, farger  
+- Antall dager med beredskap igjen kun vist i sirkel med farger, vanskelig med popup for hvert element | La til skrift som viser antall dager igjen og laget egen side for å redigere lagerelementer                         |
