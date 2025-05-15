@@ -10,7 +10,7 @@
 ## System 🖥️
 * [Architecture](Architecture)
 * [Project Structure](Project-Structure)
-* [Component Diagram](Component-Diagram)
+* [Class Diagram](Class-Diagram)
 * [Source‑Code Documentation](Source‑Code-Documentation)
 * [Installation](Installation)
 * [CI & Testing](CI-&-Testing)
