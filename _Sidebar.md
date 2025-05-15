@@ -5,7 +5,7 @@
 * [Domain Model](Domain-Model)
 
 ## User Testing / Models 🧪
-* [User Testing and Models](User-Testing-and-Models)
+* [User Testing & Models](User-Testing-&-Models)
 
 ## System 🖥️
 * [Architecture](Architecture)
