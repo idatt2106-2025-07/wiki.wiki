@@ -7,7 +7,7 @@ Welcome to the documentation hub for Krisefikser.
 | Section | Description |
 |---------|-------------|
 | [[User Stories Overview]] | All user stories, grouped by user type and priority |
-| [[Domain Model]] | Entity‑relationship diagram & data definitions |
+| [[Domain Model]] | relationship and role diagram |
 
 ---
 
