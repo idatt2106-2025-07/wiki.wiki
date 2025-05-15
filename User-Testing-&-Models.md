@@ -1,4 +1,6 @@
-![ManageHouseholdStock drawio](https://github.com/user-attachments/assets/a91f86ef-efd1-4aa8-a577-0d81c20db796)
+
+![ManageHouseholdStock drawio](https://github.com/user-attachments/assets/2661c527-e27e-42fe-992d-77138dc46ce7)
+
 
 ```mermaid
 %%{init: {"theme":"base"}}%%
