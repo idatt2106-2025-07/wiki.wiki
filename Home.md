@@ -1,3 +1,16 @@
+<!-- WIKIDOC HTMLHEAD
+<html>
+ <head>
+  <style>
+    body { font-family: Verdana, sans-serif; font-size: 13px; }
+    h1 { page-break-before: always; font-size: 26px; }
+    h2 { font-size: 20px; }
+  </style>
+ </head>
+ <body>
+WIKIDOC HTMLHEAD -->
+
+
 Welcome to the documentation hub for Krisefikser.  
 
 ---
@@ -40,3 +53,7 @@ Welcome to the documentation hub for Krisefikser.
 * Open an issue in the main repository and tag it **`documentation`**.  
 ---
 
+<!-- WIKIDOC HTMLFOOT
+ </body>
+</html>
+WIKIDOC HTMLFOOT -->
