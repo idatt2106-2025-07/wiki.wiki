@@ -28,7 +28,7 @@ Welcome to the documentation hub for Krisefikser.
 | [[Class Diagram]] | Front‑end class / component diagram (Mermaid) |
 | [[Server Services]] | Overview of backend APIs the front‑end consumes |
 | [[Database Model]] | Tables, relations, and migration strategy |
-| [[Source‑Code Highlights]] | Links to key modules with commentary |
+| [[Source‑Code Documentation]] | How the source-code is documented |
 | [[Installation]] | How to clone, configure, and run locally |
 | [[CI & Testing]] | GitHub Actions workflows, unit / e2e tests |
 | [[Security]] | Auth, data protection, rate limiting, OWASP checklist |
