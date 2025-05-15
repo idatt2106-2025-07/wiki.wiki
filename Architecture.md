@@ -224,3 +224,5 @@ A repository is responsible for interacting with a single table or entity in the
 
 An entity model represents a table in the database. It's used to add, update and retrieve entities from the database.
 
+![image](https://github.com/user-attachments/assets/56fe694c-843f-48b8-b07a-9fc7d182cf84)
+
