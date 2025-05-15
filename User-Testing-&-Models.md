@@ -25,13 +25,35 @@ These insights directly influenced improvements in the UI and helped refine the 
 ![ShelterLookupDiagram drawio](https://github.com/user-attachments/assets/bf54ba25-a7ae-42f0-80fb-8198333e8a6d)
 
 ## User Tests with PO
+### Sprint 1
 | **User Story**     | **PO Feedback**                                                                                                                                                     | **Status**                                                                                                            |
 |--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| Registrering       | + Krav til passordstyrke  
-- Grå registreringsknapp når fylt ut                                                                                           | Gjorde registreringsknappen blå når skjemaet var utfylt                                                               |
-| Kartikoner         | + Stilig filtrering, forskjellige farger, god løsning  
-- Vil ha flere ringer for hendelser                                                                           | Hendelsene fikk 3 ringer med forskjellig farge for alvorlighetsgrad                                                  |
-| Husholdning        | + Ser bra ut  
-- Vanskelig å navigere til                                                                                                        | Husholdning ble flyttet til profilsiden                                                                               |
-| Beredskapslager    | + Sortering, farger  
-- Antall dager med beredskap igjen kun vist i sirkel med farger, vanskelig med popup for hvert element | La til skrift som viser antall dager igjen og laget egen side for å redigere lagerelementer                         |
+| Registration       | Gray registration button when filled in                                                                                           | Made the registration button blue when the form was completed                                                              |
+| Login | | Looks good |
+| Map icons/Affected areas         | Want more rings for affected areas                                                                           | The affected areas were given 3 rings with different colors for severity.                                                 |
+| Update map (Admin) | | Looks good |
+| Household        | Difficult to navigate to                                                                                                        | Household was moved to the profile page                                                                               |
+| Emergency storage    | Number of days of preparedness only shown in circle with colors, difficult with popup for each item | Added text that shows number of days left and created separate page to edit inventory items                         |
+
+#### PO feedback on Wireframe:
+| **PO Feedback**                                                   | **Løsning**                                                                                 |
+|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| Inconsistent with round and pointed corners                     | All corners were rounded                                                                   |
+| Strange with border on buttons                                  | Give the buttons a shadow instead                                                    |
+| Different font sizes on different pages                         | Ensured that font sizes were consistent across all pages                              |
+| The page titles were a bit unclear                              | Page titles were made more visible                                                                   |
+| Position of buttons on admin page                               | Placed the buttons more user-friendly                                                       |
+| No option to search for an area on the map                      | Added search bar to the map                                                                   |
+
+### Sprint 2
+| **User Story**     | **PO Feedback**                                                                                                                                     | **Status**                                                                                                                                                      |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Registration        | Password requirement is desirable, unclear that email must be verified through email                                                                        | A strong password requirement was added when registrating, and users are now clearly informed that their email must be verified via email before being redirected to login. |
+| Login               | | Looks good |
+| Homepage | | Looks good |
+| Map                | The map is not centered around home                                                                                                                | When the user now opens the map, their home (if shared) will be centered on the map                                                                                   |
+| Emergency storage    | Colors on shared/private, unclear that you are adding a new type of item, not a storage item                                                               | More appropriate colors were chosen, the addition of a new type of item was made clear                                                                            |
+| General info | | Looks good |
+| News | | Looks good |
+| Profile/Household settings | | Looks good |
+| Adminpage          | Before you can open a new box to perform admin tasks, you must manually close the one that is open before you can open a new one.                             | All boxes that perform admin tasks can now be opened independently of each other                                                                                        |
