@@ -40,4 +40,3 @@ Welcome to the documentation hub for Krisefikser.
 * Open an issue in the main repository and tag it **`documentation`**.  
 ---
 
-_Last updated: <!-- keep this line; CI bot overwrites date -->_
