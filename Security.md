@@ -1,0 +1,18 @@
+### 🔒 Security
+
+The backend implements several mechanisms to ensure secure handling of data and authentication:
+
+- **Password Hashing**: All passwords are securely hashed using BCrypt before being stored in the database.
+- **Brute Force Protection**: After 4 failed login attempts, the user account is temporarily locked for 10 minutes.
+- **JWT Authentication**: The application uses JWT (JSON Web Tokens) for both authentication and authorization.
+- **Endpoint Protection**:
+  - All endpoints require valid JWT tokens by default.
+  - A role-based access control system ensures that users cannot access admin-specific endpoints.
+- **Ownership Validation**: Users cannot manipulate resources they don't own. For example, deletion of an item requires ownership verification through the JWT-authenticated user context.
+- **SQL Injection Prevention**: All database queries are executed using Spring's `JdbcTemplate` with parameterized queries (`?`) to prevent SQL injection.
+- **OWASP Dependency Check**: The codebase uses the OWASP Dependency-Check plugin, ensuring no dependencies have known vulnerabilities above CVSS score 7. A security report is generated and published to GitHub Pages.
+- **Environment Configuration**: Sensitive information (e.g., API keys) is stored in a `.env` file and not hard-coded into the codebase.
+- **Two factor authentication**: Admins must log in with two factor autentication.
+- **Logging**: All attempts to access endpoints, as well as the response gets logged in console. Allowing for monitoring of potential suspicious or malicious request.
+
+These combined measures contribute to a secure backend architecture that follows modern security best practices.
