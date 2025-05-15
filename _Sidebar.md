@@ -5,7 +5,7 @@
 * [Domain Model](Domain-Model)
 
 ## User Testing / Models 🧪
-* [User Testing & Models](User-Testing-&-Models)
+* [User Testing and Models](User-Testing-and-Models)
 
 ## System 🖥️
 * [Architecture](Architecture)
@@ -13,7 +13,7 @@
 * [Class Diagram](Class-Diagram)
 * [Source‑Code Documentation](Source‑Code-Documentation)
 * [Installation](Installation)
-* [CI & Testing](CI-&-Testing)
+* [CI and Testing](CI-and-Testing)
 * [Security](Security)
 
 ---
