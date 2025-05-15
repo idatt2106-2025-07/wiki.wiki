@@ -82,4 +82,20 @@ The frontend testing covers multiple levels of the application:
        - Conducted using Cypress. These simulate real user interactions in a browser environment to verify entire user flows.
 
 ## Test Coverage
-Frontend test coverage 
+Frontend test coverage is monitored using vitest. The current coverage is around 34%. A detailed report of the frontend test coverage can be viewed [here](https://idatt2106-2025-07.github.io/krisefikser-frontend/).
+
+## Running tests
+To run the frontend tests locally, use these commands:
+```bash
+# Run unit/component tests
+pnpm test
+
+# Run E2E tests with Cypress
+pnpm cypress run
+
+# Lint the code
+pnpm lint
+
+# Type check the project
+pnpm type-check
+```
